@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepfake Platform — image check</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 1.25rem; }
+  button { padding: .6rem 1.2rem; border-radius: 8px; border: 0; background: #14532d; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  #result { white-space: pre-wrap; background: #f6f6f6; border-radius: 8px; padding: 1rem; display: none; }
+  .note { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Deepfake Platform</h1>
+<p class="note">Upload a face image. The API returns a verdict with a calibrated
+probability and an abstention state when evidence is insufficient. While stub
+scoring is active, scores are deterministic placeholders, not measurements —
+<code>/health</code> discloses this.</p>
+<div class="card">
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+  <button id="go">Analyse</button>
+  <p id="status"></p>
+  <div id="result"></div>
+</div>
+<script>
+const api = ""; // same origin; set to http://127.0.0.1:8000 for file:// use
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+
+async function analyse() {
+  const file = document.getElementById("file").files[0];
+  if (!file) { statusEl.textContent = "Choose an image first."; return; }
+  const go = document.getElementById("go");
+  go.disabled = true; resultEl.style.display = "none";
+  try {
+    statusEl.textContent = "Requesting upload slot…";
+    const slot = await (await fetch(api + "/uploads", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({media_kind: "image", content_type: file.type, size_bytes: file.size})
+    })).json();
+    statusEl.textContent = "Uploading…";
+    await fetch(slot.upload.url, {method: "PUT", body: file});
+    statusEl.textContent = "Analysing…";
+    const job = await (await fetch(api + "/analyze", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({upload_id: slot.upload_id})
+    })).json();
+    for (;;) {
+      const s = await (await fetch(api + job.status_url)).json();
+      if (s.state === "done") break;
+      if (s.state === "error") throw new Error(s.error?.message || "job failed");
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    const bundle = await (await fetch(api + job.result_url)).json();
+    statusEl.textContent = "";
+    resultEl.style.display = "block";
+    resultEl.textContent =
+      "Verdict: " + bundle.verdict + "\n" +
+      "p(fake): " + bundle.p_fake.toFixed(3) + "\n" +
+      "Model: " + bundle.model.version;
+  } catch (e) {
+    statusEl.textContent = "Error: " + e.message;
+  } finally { go.disabled = false; }
+}
+document.getElementById("go").addEventListener("click", analyse);
+</script>
+</body>
+</html>
