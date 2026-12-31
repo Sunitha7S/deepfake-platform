@@ -111,8 +111,9 @@ evidence.
 ## 6. Licence scope (unchanged, unresolved)
 
 The model package grants "non-commercial" use without defining it; WIDER FACE
-is CC BY-NC-ND 4.0. Local evaluation is within both. Whether a public
-portfolio used in a job search counts as non-commercial is **not** settled by
-either licence text and is not claimed here. Weights, images, crops and
+is CC BY-NC-ND 4.0. Local non-commercial research evaluation is within
+both. Where the boundary of "non-commercial" lies for any wider public
+presentation of results is **not** settled by either licence text and is
+not claimed here. Weights, images, crops and
 noised variants are not committed or redistributed; only aggregate figures
 are published.

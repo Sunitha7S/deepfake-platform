@@ -169,11 +169,11 @@ A concrete, ordered procedure, narrower than any prior document's framing:
    text) and `docs/SCRFD_ASSET_AUDIT.md` §2 in full (the primary-source
    quotes and the redistribution analysis, §2.3).
 2. That human confirms this project's own current distribution posture —
-   unpublished, no commercial intent, portfolio/research use
+   unpublished, no commercial intent, non-commercial research use
    (`docs/SCRFD_ASSET_AUDIT.md` §2.5, re-verified live this session: no
    `LICENSE` file, no license statement in `README.md`, no git remote) —
    is still accurate for **every environment** the asset will be fetched
-   into (a personal dev machine is a materially different case from a
+   into (a local development machine is a materially different case from a
    shared or commercial one; §A.6 below).
 3. The acceptance is **recorded**, not merely performed silently — a dated
    entry (accepting party, date, environments covered) added to `docs/
@@ -243,7 +243,7 @@ distributor of a restrictively-licensed artifact — a redistribution act
 this audit cannot clear). **Never re-hosted** on this project's own release
 infrastructure (same reasoning, `docs/SCRFD_ASSET_AUDIT.md` §3's "Release
 artifact" strategy, rejected). The extracted file lives at whatever local
-path `$DFP_SCRFD_MODEL_PATH` names — a personal dev machine's filesystem
+path `$DFP_SCRFD_MODEL_PATH` names — a local development machine's filesystem
 today; a production storage location is explicitly **not** designed here
 (`docs/SCRFD_PHASE4_CUTOVER_DESIGN.md` §4.5 — deferred to a Production
 Deployment program, since no Dockerfile/hosting target exists to design
@@ -274,7 +274,7 @@ permissively-licensed face detector, or (b) obtaining direct clearance from
 InsightFace/the original authors (`docs/SCRFD_ASSET_AUDIT.md` §5.3). This
 constraint:
 
-- Does **not** block the current research/portfolio use (A.2 step 2).
+- Does **not** block the current non-commercial research use (A.2 step 2).
 - **Is not resolved by variant choice** — `SCRFD_2.5G_KPS` carries the
   identical restriction as `SCRFD_10G_KPS` (§A.1).
 - **Must be re-read, not re-assumed**, the moment this project's own
@@ -389,12 +389,13 @@ of which should inform the source chosen (§B.3):
   purpose (which may include recognition benchmarking) — but "narrower use
   than the license permits" does not substitute for reading the license.
 - If the corpus is ever regenerated, re-hosted, or shared alongside a
-  published result (a portfolio write-up, for instance), the corpus's own
+  published result (a public write-up, for instance), the corpus's own
   redistribution terms — not merely this project's own preferences — govern
   whether that is permitted, exactly as §B.4 already states for storage.
-- No EU/GDPR-specific analysis is performed here — this is a research/
-  portfolio project with no user-facing deployment collecting personal
-  data from real users; the corpus is an **input to an offline measurement
+- No EU/GDPR-specific analysis is performed here — this is a
+  non-commercial research project with no user-facing deployment
+  collecting personal data from real users; the corpus is an **input to
+  an offline measurement
   script**, not personal data this platform processes or stores about
   anyone the platform serves. This distinction should be re-checked if the
   corpus or its results are ever incorporated into anything shipped to
@@ -625,7 +626,7 @@ Purely engineering, zero dependency on P1–P3:
   is an empirical fact about the asset and the corpus, not a property of
   this project's code.
 - **The licensing decision itself (P1).** A judgment call about this
-  project's own goals (research/portfolio use today vs. any future
+  project's own goals (non-commercial research use today vs. any future
   commercial intent) — more engineering cannot resolve a legal/business
   question; only a human decision can (§A.2, §A.6).
 - **The eventual production asset-provisioning mechanism.** No Dockerfile,

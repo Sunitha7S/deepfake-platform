@@ -127,7 +127,7 @@ alternative corpus has been evaluated yet.
 
 ### 2.2 Model options
 
-| Option | What it is | Weights licence | Compute | Generalisation evidence | Contract fit | Interview value |
+| Option | What it is | Weights licence | Compute | Generalisation evidence | Contract fit | Engineering value |
 |---|---|---|---|---|---|---|
 | **A. Frozen foundation backbone + linear probe** (DINOv2-B/14, or CLIP ViT-B/16) | Extract features once, then fit logistic regression | DINOv2 ViT-B/14: **checked**, Apache-2.0 for code and weights. CLIP: verify | Feature extraction only; the probe trains in seconds on CPU | Frozen CLIP-feature probes (Ojha et al., CVPR 2023, "UnivFD") generalise well to unseen *generators*; evidence for face-swap video at c23 is weaker (verify) | Matches the planned **branch B**. Single `ModelBackend` | High: probing foundation models, cheap ablations, deterministic training |
 | **B. Fine-tuned CNN** (EfficientNet-B0/B4 from `timm`, ImageNet init) | End-to-end fine-tune on face crops | Verify | Single GPU, a few GPU-hours for B0, ~10–20 for B4 | The classic FF++ baseline family. In-domain is strong; cross-dataset drops sharply | Fits **branch A** (without SRM/Bayar) | High: a real training loop with augmentation, early stopping, multi-seed |

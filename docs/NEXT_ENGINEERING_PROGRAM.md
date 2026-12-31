@@ -303,10 +303,10 @@ of two other programs' scope (R26/R16 decisions, and de-risking Program 3).
 
 ---
 
-## 6. Recommendation for a single developer relocating to Germany at the end of October, with limited time afterward
+## 6. Recommendation under a constrained schedule
 
 **Recommended next program: SCRFD Integration (Program 1), scoped as a
-vertical slice if full scope doesn't fit the remaining calendar time.**
+vertical slice if full scope doesn't fit the available time.**
 
 Reasoning, weighed against the other three:
 
@@ -325,18 +325,17 @@ Reasoning, weighed against the other three:
   not require finishing the full geometry-fix reproof to be worth having
   done. Program 2 (Real Model) has the opposite property: a half-finished
   training run or an unlicensed, incomplete dataset pull is worse than not
-  starting, and multi-month timelines routinely slip past a hard relocation
-  date. Program 3 depends on Program 1 landing first, so starting it now
+  starting, and multi-month timelines can slip well past a fixed deadline.
+  Program 3 depends on Program 1 landing first, so starting it now
   risks throwaway work. Program 4 has the least payoff without Program 2
   behind it, and infra/hosting decisions are exactly the kind of
-  low-reversibility choice that's hard to make well under relocation
-  pressure and then live with from a new country.
-- **It produces the clearest, most self-contained portfolio narrative for
-  a Junior AI Engineer / AI Werkstudent application**: "replaced a
-  classical Haar-cascade detector with a modern ONNX-based one inside an
-  already-versioned, identity-fingerprinted reproducibility system, and
-  re-validated the affected test surface" is a complete, concrete story
-  even if told about a partial implementation — unlike an unfinished
+  low-reversibility choice that is hard to make well under time pressure
+  and costly to reverse afterwards.
+- **It produces the clearest, most self-contained technical result**:
+  "replaced a classical Haar-cascade detector with a modern ONNX-based one
+  inside an already-versioned, identity-fingerprinted reproducibility
+  system, and re-validated the affected test surface" is a complete,
+  concrete result even as a partial implementation — unlike an unfinished
   dataset-acquisition-and-training effort, which reads as unfinished at any
   stopping point.
 
@@ -346,14 +345,14 @@ constraint:**
   prerequisite (dataset licensing + compute) has no guaranteed lead time,
   and this project's own documents independently size it at
   weeks-to-months even in the shortcut case. Starting it now risks landing
-  mid-relocation in the worst possible state: partially acquired data,
+  mid-program in the worst possible state: partially acquired data,
   no working model, and no clean stopping point.
 - **Video Face Stage** — not wrong to want, but sequenced behind Program 1
   by this document's own dependency analysis; starting it first risks
   rework once SCRFD lands.
 - **Production Deployment** — lowest ROI without a real model behind it,
   and its infra/hosting decisions are exactly the kind of thing better made
-  with time to live with the consequences, not right before a move.
+  with time to evaluate the consequences, not under a tight schedule.
 
 **If even the full scope of Program 1 does not fit the remaining time:**
 scope it down to a single vertical slice — the image pipeline only, one
@@ -362,5 +361,5 @@ the video-path half and the full geometry-option (Options A–F) reproof to
 whoever picks this project up next. A clearly-scoped, honestly-labeled
 partial result is consistent with this project's own dominant convention
 (every batch states precisely what it did *not* guarantee) and is a better
-outcome, both technically and for a portfolio, than an ambitiously-scoped
+technical outcome than an ambitiously-scoped
 program abandoned mid-flight.

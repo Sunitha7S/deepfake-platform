@@ -320,9 +320,8 @@ document corrects) is a latency/accuracy tradeoff for Phase 3's measurement
 to inform, not to pre-decide.
 
 **Licensing — flagged as an unresolved, must-verify-before-Phase-0 blocker,
-not asserted.** This session attempted to verify SCRFD's current pretrained-
-weight license via web search and the search tool returned only backend
-errors — **this fact could not be confirmed live in this session**, and is
+not asserted.** SCRFD's current pretrained-weight license **could not be
+confirmed from a primary source when this document was written**, and is
 reported as a gap rather than papered over with a remembered answer.
 InsightFace's own repository has historically drawn a line between
 permissively-licensed *code* and separately-licensed *pretrained weights*
@@ -535,10 +534,10 @@ The SCRFD `.onnx` asset is a fetched artefact, not a Python dependency, per
 
 ### 3.4 Asset licensing/distribution implications
 
-See §2.4. **Open, unverified, blocking** — this session's attempt to check
-SCRFD's current pretrained-weight license via web search failed at the
-tool layer (backend error, not a "no results" answer), so this document
-states the requirement rather than a remembered license string. Recorded
+See §2.4. **Open, unverified, blocking** — SCRFD's current
+pretrained-weight license could not be confirmed from a primary source
+when this document was written, so this document states the requirement
+rather than a remembered license string. Recorded
 as a Phase-0 gate: no asset is fetched into any environment (dev, CI, or
 otherwise) until its specific license is read and recorded in
 `docs/SCRFD_ASSET.md`.

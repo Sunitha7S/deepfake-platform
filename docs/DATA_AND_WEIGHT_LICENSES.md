@@ -44,7 +44,8 @@ weights it points to.
 
 1. Is an applicant without an academic lab or supervisor eligible? The form
    makes both required fields.
-2. Does a self-directed portfolio project count as "educational purposes"?
+2. Does self-directed non-commercial research use count as "educational
+   purposes"?
 3. May weights trained on FF++ be published, or served in a public demo?
 4. May a public README show illustrative frames? (Default: no.)
 
