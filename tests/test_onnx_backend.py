@@ -1,7 +1,13 @@
 """Tests for the ONNX backend seam, using a fake session (no weights file)."""
 
+import tempfile
+from pathlib import Path
+
 import numpy as np
-import pytest
+
+import sys
+from pathlib import Path as _P
+sys.path.insert(0,str(_P(__file__).resolve().parent.parent))
 
 from inference.onnx_backend import OnnxBackend, WeightsError, normalise
 
@@ -42,13 +48,41 @@ def test_two_class_output_is_logit_difference():
     assert out["B"].tolist() == [2.0]
 
 
-def test_missing_weights_refuse_to_start(tmp_path):
-    with pytest.raises(WeightsError):
-        OnnxBackend(tmp_path / "nope.onnx")
+def test_missing_weights_refuse_to_start():
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            OnnxBackend(Path(tmp) / "nope.onnx")
+        except WeightsError:
+            return
+        raise AssertionError("missing weights must refuse to start")
 
 
-def test_hash_mismatch_refuses(tmp_path):
-    weights = tmp_path / "model.onnx"
-    weights.write_bytes(b"not a real model")
-    with pytest.raises(WeightsError):
-        OnnxBackend(weights, expected_sha256="0" * 64)
+def test_hash_mismatch_refuses():
+    with tempfile.TemporaryDirectory() as tmp:
+        weights = Path(tmp) / "model.onnx"
+        weights.write_bytes(b"not a real model")
+        try:
+            OnnxBackend(weights, expected_sha256="0" * 64)
+        except WeightsError:
+            return
+        raise AssertionError("hash mismatch must refuse to start")
+
+
+def _run() -> int:
+    tests = sorted(
+        (n, o) for n, o in globals().items() if n.startswith("test_") and callable(o)
+    )
+    failed = []
+    for name, fn in tests:
+        try:
+            fn()
+            print(f"  PASS  {name}")
+        except Exception as exc:  # noqa: BLE001
+            failed.append(name)
+            print(f"  FAIL  {name}\n        {type(exc).__name__}: {str(exc)[:300]}")
+    print(f"\n{len(tests) - len(failed)}/{len(tests)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_run())

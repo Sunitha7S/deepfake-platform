@@ -7,6 +7,10 @@ README.
 
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0,str(_P(__file__).resolve().parent.parent))
+
 from training.baseline import auc, extract_features, metrics_at_threshold, train
 
 
@@ -43,3 +47,23 @@ def test_baseline_separates_synthetic_classes():
 
 def test_auc_ties():
     assert auc(np.array([0.5, 0.5]), np.array([0, 1])) == 0.5
+
+
+def _run() -> int:
+    tests = sorted(
+        (n, o) for n, o in globals().items() if n.startswith("test_") and callable(o)
+    )
+    failed = []
+    for name, fn in tests:
+        try:
+            fn()
+            print(f"  PASS  {name}")
+        except Exception as exc:  # noqa: BLE001
+            failed.append(name)
+            print(f"  FAIL  {name}\n        {type(exc).__name__}: {str(exc)[:300]}")
+    print(f"\n{len(tests) - len(failed)}/{len(tests)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_run())
