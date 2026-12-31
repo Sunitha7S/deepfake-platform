@@ -1,0 +1,27 @@
+# Local demo stack: API + worker sharing one SQLite queue and storage volume.
+# Scoring is the deterministic stub unless a real model is configured; the
+# /health endpoint discloses stub scoring. See docs/MODEL_CARD.md.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DFP_QUEUE_KIND: sqlite
+      DFP_RATE_LIMIT_KIND: sqlite
+    volumes:
+      - dfp-var:/app/var
+
+  worker:
+    build: .
+    command: ["uv", "run", "--locked", "python", "-m", "backend.worker_main"]
+    environment:
+      DFP_QUEUE_KIND: sqlite
+      DFP_RATE_LIMIT_KIND: sqlite
+    volumes:
+      - dfp-var:/app/var
+    depends_on:
+      - api
+
+volumes:
+  dfp-var:
