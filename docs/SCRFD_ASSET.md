@@ -46,8 +46,8 @@ and the three license files on `raw.githubusercontent.com`:
 
 ```
 Accepted by: project owner      Date: 2026-10-17
-Environments: personal dev machine only; weights stored outside the repository
-Use: local non-commercial research / portfolio evaluation — no commercial use,
+Environments: local development machine only; weights stored outside the repository
+Use: local non-commercial research evaluation — no commercial use,
      no redistribution of weights
 Package fetched: cheetah_l.zip (official model-zoo GitHub release)
 Package licence: MODEL.LICENSE cheetah_l-public-v1, grant "non-commercial"
@@ -64,9 +64,10 @@ Archive digest: verified 2026-10-21 — cheetah_l.zip, 211,538,148 bytes,
 ```
 
 **Unresolved licence-scope question:** the grant says "non-commercial" without
-defining it. Publishing aggregate measurement results in a public portfolio is
-consistent with it, but whether a portfolio used in a job search counts as
-non-commercial is not stated by the licence text and is not resolved here.
+defining it. Publishing aggregate measurement results from non-commercial
+research use is consistent with it, but where the boundary of
+"non-commercial" lies for any wider public presentation is not stated by
+the licence text and is not resolved here.
 
 ---
 

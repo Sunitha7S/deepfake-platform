@@ -9,14 +9,11 @@ source (`inference/preprocess.py`, `pyproject.toml`, `.gitignore`) rather
 than assumed from `docs/SCRFD_PHASE2_DESIGN.md`, which this audit narrows
 in two places (§3.2, §6).
 
-**Method note, stated honestly rather than hidden:** this session's
-`WebSearch`/`WebFetch` tools returned a backend error on every call
-(`"issue with the selected model (z-ai/glm-5.2)"`) and could not be used.
-Every fact below was instead obtained with `curl` against GitHub's raw-file
-and REST API endpoints and PyPI's JSON API, run from this repository's own
-shell — i.e., the actual bytes of the actual upstream files, not a
-model-summarized version of them. Where a claim could not be verified this
-way, it is marked **unverified** rather than asserted.
+**Method note:** every fact below was obtained with `curl` against
+GitHub's raw-file and REST API endpoints and PyPI's JSON API — i.e., the
+actual bytes of the actual upstream files, not a secondary summary of
+them. Where a claim could not be verified this way, it is marked
+**unverified** rather than asserted.
 
 **No code was written to produce this document, per instruction.**
 
@@ -255,10 +252,9 @@ license statement in `README.md`** (checked this session, `ls` + `grep -i
 license README.md`, zero matches) and **no git remote** (re-confirmed same
 session as prior design documents). The project currently makes no license
 claim of its own. This is stated because it is directly relevant to §2.2's
-restriction: an unpublished, non-commercial research/portfolio project (per
-this project's own memory/context — a portfolio and job-search artifact,
-not a product being sold) is squarely inside the license the weights
-grant. **This changes, and must be re-checked, the moment this project
+restriction: an unpublished, non-commercial research project (not a
+product being sold) is squarely inside the license the weights grant.
+**This changes, and must be re-checked, the moment this project
 gains any commercial distribution intent** — a fact this audit surfaces
 because it is a real, live constraint on the *project*, not only on the
 asset, and no prior SCRFD document stated it.
@@ -272,7 +268,7 @@ asset, and no prior SCRFD document stated it.
 | **Commit model into repository** | **Rejected** | §2.3 — redistribution via the repo's own git history is not something this audit can clear under the non-commercial-only weight license; also conflicts with `.gitignore:19`'s existing `*.onnx` convention and would bloat the repository with a multi-MB binary this project's own dependency-declaration discipline (`pyproject.toml`'s own comments on hand-maintained lists failing silently) treats as exactly the kind of thing that should not live in source control. |
 | **Separate asset download** (a documented URL + expected SHA-256, fetched by a setup step, hashed the way `cascade_digest()` hashes the Haar XML today) | **Recommended** | Matches §2.4's finding, matches the existing `.gitignore` convention, matches `docs/SCRFD_PHASE2_DESIGN.md` §2.4's `scrfd_asset_digest()` design (unchanged by this audit). The fetch source should be **Family B's official GitHub Release** (`github.com/deepinsight/insightface/releases/tag/model-zoo`) rather than Family A's OneDrive/GDrive links — a GitHub Release asset is versioned, has a stable URL, a published SHA is computable from the download itself, and (per §1.1) needs no conversion toolchain. Family A remains the *reference* for variant characteristics (§1.2's table) even if Family B supplies the actual bytes. |
 | **Release artifact** (this project publishes its own GitHub Release with a re-hosted copy of the SCRFD weight) | **Rejected, same reasoning as "commit into repository"** | Re-hosting is redistribution under a different name — the file's origin changes from "upstream's release" to "this project's release," which does not change the license attached to the bytes but does make this project a second distributor, exactly what §2.3 says to avoid. If this project ever needs a stable, project-controlled mirror (e.g. upstream link rot), that mirror must itself carry the same non-commercial notice and attribution, decided explicitly, not defaulted into. |
-| **User-provided asset** (the operator supplies their own `.onnx` file at a configured path; the project ships no default) | **Recommended as the safer long-term default**, complementary to "separate asset download," not a replacement for it | Directly matches this platform's own architecture: `SCRFDDetector` (per `docs/SCRFD_PHASE2_DESIGN.md` §2.3) already takes a `model_path`, and `FaceSelectionPolicy.detector_asset` is already a content digest of *whatever* file is at that path (§2.4 of the same document) — nothing about `FaceDetector`'s `Protocol` (`inference/preprocess.py:879-897`) assumes a specific model. It also mirrors upstream's **own** documented escape hatch (`python-package/docs/model_zoo.md`, "Use your own licensed model" — verbatim section heading) for exactly this licensing situation. **Recommendation: ship a documented fetch-from-official-source *default* path (so the vertical slice and Phase 3's measurement have something to run against out of the box), but architect and document the config so a user/operator can point at a different, differently-licensed checkpoint without any code change** — the two strategies are not in tension, and combining them is what actually resolves §2.2's restriction for any future commercial packaging, rather than merely working around it for the research/portfolio phase this project is in today. |
+| **User-provided asset** (the operator supplies their own `.onnx` file at a configured path; the project ships no default) | **Recommended as the safer long-term default**, complementary to "separate asset download," not a replacement for it | Directly matches this platform's own architecture: `SCRFDDetector` (per `docs/SCRFD_PHASE2_DESIGN.md` §2.3) already takes a `model_path`, and `FaceSelectionPolicy.detector_asset` is already a content digest of *whatever* file is at that path (§2.4 of the same document) — nothing about `FaceDetector`'s `Protocol` (`inference/preprocess.py:879-897`) assumes a specific model. It also mirrors upstream's **own** documented escape hatch (`python-package/docs/model_zoo.md`, "Use your own licensed model" — verbatim section heading) for exactly this licensing situation. **Recommendation: ship a documented fetch-from-official-source *default* path (so the vertical slice and Phase 3's measurement have something to run against out of the box), but architect and document the config so a user/operator can point at a different, differently-licensed checkpoint without any code change** — the two strategies are not in tension, and combining them is what actually resolves §2.2's restriction for any future commercial packaging, rather than merely working around it for the non-commercial research phase this project is in today. |
 
 ---
 
@@ -395,7 +391,7 @@ sources describe carries the identical non-commercial-only restriction
 (§2.2); there is no "safer" SCRFD checkpoint to pick instead. The risk is
 **structural to using any official InsightFace-distributed SCRFD weight at
 all**, not a property of this audit's §5.1 choice. It is **low today**
-because this project is an unpublished, non-commercial research/portfolio
+because this project is an unpublished, non-commercial research
 effort (§2.5) — squarely inside the license — but it is a **standing,
 explicit blocker on ever distributing this platform, or a model derived
 from using it, commercially, without either (a) a separately, permissively
@@ -474,11 +470,9 @@ identity-shape question that document already resolved.
    assigned** — this audit recommends a periodic re-read but does not
    schedule one, matching this project's own convention of naming a
    process gap rather than inventing process machinery unasked.
-4. **This session's `WebSearch`/`WebFetch` tool failure was not
-   diagnosed** — it may be transient infrastructure, or it may recur for
-   whoever implements Phase 0/2; if it does, this audit's own `curl`-based
+4. **Primary sources were fetched directly** — this audit's `curl`-based
    method (direct `raw.githubusercontent.com`/`api.github.com`/`pypi.org`
-   fetches) is a documented, working fallback.
+   fetches) is the documented route for re-checking any claim below.
 
 ---
 
